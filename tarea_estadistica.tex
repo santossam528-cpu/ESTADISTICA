@@ -1,0 +1,245 @@
+\documentclass[12pt, a4paper]{article}
+
+% --- Paquetes necesarios ---
+\usepackage[utf8]{inputenc}
+\usepackage[spanish, es-tabla]{babel}
+\usepackage{amsmath, amsfonts, amssymb}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{setspace}
+\usepackage{times} % APA usa Times New Roman
+\usepackage{hyperref}
+
+% --- Configuración de página APA 7 ---
+\geometry{left=2.54cm, right=2.54cm, top=2.54cm, bottom=2.54cm}
+\doublespacing % Interlineado doble
+
+% --- Títulos y Secciones ---
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\fontsize{12}{15}\bfseries\centering}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\fontsize{12}{15}\bfseries}{\thesubsection}{1em}{}
+
+\begin{document}
+
+% --- Portada ---
+\begin{titlepage}
+    \centering
+    \vspace*{1cm}
+    {\bfseries\Large UNIVERSIDAD NACIONAL HERMILIO VALDIZÁN \par}
+    {\large Facultad de Ciencias Económicas – Departamento de Economía \par}
+    \vspace{2cm}
+    {\bfseries\Large Estadística Descriptiva: Tablas, Gráficos y Medidas de Resumen \par}
+    \vspace{2cm}
+    \textbf{Curso:} Estadística Descriptiva \\
+    \textbf{Docente:} Jeel Cueva \\
+    \textbf{Institución:} UNHEVAL-FCE \\
+    \textbf{Año académico:} 2026 \\
+    \vspace{2cm}
+    \textbf{Integrantes:} \\
+    Bautista Cirineo Dana Yeira \\
+    Acosta Velásquez Adriana Thais \\
+    Gamarra Sánchez Sharon Yamila \\
+    Santos Huaman Damaris Ester \\
+    Calderon Gonzales Jennifer Beatriz \\
+    \vfill
+    Huánuco, Perú \\
+    2026
+\end{titlepage}
+
+\newpage
+
+% --- Sección 1 ---
+\section{Sección 1: Ejercicios de Comprensión Conceptual}
+
+\subsection{Ejercicio 1 – Diferencia entre $h_i$ y $H_i$}
+La frecuencia relativa $h_i$ representa la proporción de una parte respecto al total en una muestra, expresándose a menudo en porcentaje:
+\begin{equation}
+    h_i = \frac{f_i}{n}
+\end{equation}
+La frecuencia relativa acumulada $H_i$ indica la suma continua de las frecuencias relativas hasta la clase $i$:
+\begin{equation}
+    H_i = \sum_{j=1}^{i} h_j
+\end{equation}
+
+\textbf{Ejemplo:} Para 30 familias con ingresos agrupados en 5 clases:
+
+\begin{table}[h!]
+    \centering
+    \caption{Distribución de frecuencias de ingresos familiares}
+    \begin{tabular}{ccccc}
+        \toprule
+        Clase $i$ & $f_i$ & $h_i = f_i/n$ & $H_i$ (acum.) & Interpretación de $H_i$ \\
+        \midrule
+        1- 2 & 4 & 0.13 & 0.13 & 13\% gana menos de 2 000 S/. \\
+        2- 3 & 7 & 0.23 & 0.37 & 37\% gana menos de 3 000 S/. \\
+        3- 4 & 10 & 0.33 & 0.70 & 70\% gana menos de 4 000 S/. \\
+        4- 5 & 6 & 0.20 & 0.90 & 90\% gana menos de 5 000 S/. \\
+        5- 6 & 3 & 0.10 & 1.00 & 100\% gana menos de 6 000 S/. \\
+        \midrule
+        Total & 30 & 1.00 & --- & --- \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\textbf{Ventaja de $H_i$:} Permite responder preguntas acumuladas como "¿qué porcentaje de familias gana menos de X?". Mientras que $h_i$ solo describe cada clase de forma aislada. Por ejemplo, $H_3 = 0.70$ indica directamente que el 70\% gana menos de S/. 4,000.
+
+\subsection{Ejercicio 2 – Regla de Sturges y distribuciones asimétricas}
+La Regla de Sturges (1926) asume una distribución binomial simétrica. Para $n = 1,000$ observaciones con una distribución fuertemente asimétrica:
+\begin{equation}
+    k = \lceil 1 + \log_2(1000) \rceil = 11 \text{ clases}
+\end{equation}
+Esto resulta insuficiente para capturar la cola larga, lo que conlleva a la pérdida de información en la cola y un desplazamiento artificial de la moda. La Regla de Freedman-Diaconis (1981) es más apropiada, ya que utiliza el rango intercuartílico (IQR), el cual es resistente a valores atípicos y está diseñado para datos asimétricos.
+
+\subsection{Ejercicio 3 – Histograma con amplitudes variables: densidad de frecuencia}
+Cuando las clases tienen amplitudes distintas ($c_i$ variables), usar $f_i$ como altura de la barra genera una representación errónea. La corrección consiste en usar la densidad de frecuencia ($d_i$):
+\begin{equation}
+    d_i = \frac{h_i}{c_i} = \frac{f_i}{n \cdot c_i}
+\end{equation}
+
+\begin{table}[h!]
+    \centering
+    \caption{Ejemplo numérico de densidad de frecuencia ($n = 53$)}
+    \begin{tabular}{ccccccc}
+        \toprule
+        Clase & $c_i$ & $f_i$ & $h_i$ & Altura INCORRECTA ($f_i$) & $d_i$ CORRECTA & Área ($h_i$) \\
+        \midrule
+        [0, 5) & 5 & 10 & 0.1887 & 10 & 0.03774 & 0.1887 \\
+        [5, 10) & 5 & 15 & 0.2830 & 15 & 0.05660 & 0.2830 \\
+        [10, 20) & 10 & 20 & 0.3774 & 20 & 0.03774 & 0.3774 \\
+        [20, 30) & 10 & 8 & 0.1509 & 8 & 0.01509 & 0.1509 \\
+        \midrule
+        Total & --- & 53 & 1.0000 & --- & --- & 1.0000 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\textbf{Verificación:} Con la densidad correcta, la suma de las áreas es $0.1887 + 0.2830 + 0.3774 + 0.1509 = 1.000$. Usando $f_i$, las barras anchas aparecen artificialmente altas.
+
+\subsection{Ejercicio 4 – Barras contiguas (histograma) vs. separadas (diagrama de barras)}
+Las barras del histograma son contiguas porque la variable continua no presenta vacíos entre valores posibles, representando variables cuantitativas. En el diagrama de barras, el espacio visual separa categorías conceptualmente distintas sin un orden numérico implícito, representando variables cualitativas.
+
+\subsection{Ejercicio 5 – Demostración algebraica: intersección de ojivas en $F = n/2$}
+\textbf{Definiciones:}
+\begin{itemize}
+    \item Ojiva "menor que": $F(x) =$ frecuencia acumulada de observaciones $\leq x$.
+    \item Ojiva "mayor que": $G(x) = n - F(x)$.
+\end{itemize}
+\textbf{Demostración:} Las dos ojivas se intersectan cuando $F(x) = G(x)$:
+\begin{equation}
+    F(x) = n - F(x) \implies 2 \cdot F(x) = n \implies F(x) = \frac{n}{2}
+\end{equation}
+
+\subsection{Ejercicio 6 – Frecuencias condicionales por fila y por columna}
+Para una tabla con $i$ filas y $j$ columnas con frecuencias absolutas $n_{ij}$:
+\begin{itemize}
+    \item $h_{j|i} = n_{ij} / n_{i \cdot}$ (condicional por fila)
+    \item $h_{i|j} = n_{ij} / n_{\cdot j}$ (condicional por columna)
+\end{itemize}
+\textbf{Diferencia clave:} Las condicionales por fila responden "¿Dada la categoría de A, cómo se distribuye B?". Son más informativas cuando la variable de fila es la independiente (explicativa).
+
+\subsection{Ejercicio 7 – Condiciones de validez de la prueba $\chi^2$ de independencia}
+\begin{table}[h!]
+    \centering
+    \caption{Condiciones de validez para $\chi^2$}
+    \begin{tabular}{ll}
+        \toprule
+        Condición & Descripción \\
+        \midrule
+        1. Muestra aleatoria & Las observaciones deben ser independientes. \\
+        2. Tamaño muestral & $n$ suficientemente grande. \\
+        3. Frecuencias esperadas & $e_{ij} \geq 5$ en al menos el 80\% de las celdas. \\
+        4. $e_{ij} \geq 1$ en todas & Ninguna celda debe tener frecuencia esperada $< 1$. \\
+        5. Escala categórica & Variables deben ser nominales u ordinales. \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Ejercicio 8 – Demostración: $\sum_j h_{j|i} = 1$ para todo $i$}
+\textbf{Definición:} $h_{j|i} = n_{ij} / n_{i \cdot}$ donde $n_{i \cdot} = \sum_j n_{ij}$.
+\textbf{Demostración:}
+\begin{equation}
+    \sum_j h_{j|i} = \sum_j \left( \frac{n_{ij}}{n_{i \cdot}} \right) = \frac{1}{n_{i \cdot}} \cdot \sum_j n_{ij} = \frac{1}{n_{i \cdot}} \cdot n_{i \cdot} = 1
+\end{equation}
+
+\newpage
+
+% --- Sección 2 ---
+\section{Sección 2: Ejercicios de Cálculo}
+
+\subsection{Ejercicio 1 – Ingresos mensuales de 20 familias}
+\textbf{Datos (miles de S/.):} 1.1, 1.2, 1.3, 1.4, 1.5, 1.5, 1.6, 1.7, 1.8, 1.9, 2.0, 2.1, 2.2, 2.3, 2.5, 2.6, 2.7, 2.8, 3.0, 3.2. \\
+$n = 20, x_{min} = 1.1, x_{max} = 3.2, \text{Rango} = 2.1$.
+
+\textbf{(a) Número de clases $k$:}
+\begin{itemize}
+    \item Sturges: $k = \lceil 1 + \log_2(20) \rceil = 6$.
+    \item Rice: $k = \lceil 2 \cdot 20^{1/3} \rceil = 6$.
+\end{itemize}
+
+\textbf{(b) Tabla de frecuencias ($k=5$, $c=0.5$ aprox):}
+\begin{table}[h!]
+    \centering
+    \caption{Distribución de ingresos mensuales}
+    \begin{tabular}{ccccccc}
+        \toprule
+        $i$ & Clase $[L_i, L_{i+1})$ & $f_i$ & $F_i$ & $h_i$ & $H_i$ & $d_i$ \\
+        \midrule
+        1 & [1.1 – 1.6) & 6 & 6 & 0.30 & 0.30 & 0.571 \\
+        2 & [1.6 – 2.1) & 5 & 11 & 0.25 & 0.55 & 0.714 \\
+        3 & [2.1 – 2.6) & 4 & 15 & 0.20 & 0.75 & 0.571 \\
+        4 & [2.6 – 3.1) & 4 & 19 & 0.20 & 0.95 & 0.285 \\
+        5 & [3.1 – 3.6) & 1 & 20 & 0.05 & 1.00 & 0.429 \\
+        \midrule
+        Total & --- & 20 & --- & 1.00 & --- & --- \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\textbf{(c) Porcentaje entre S/. 1,500 y S/. 2,500:} $(11/20) \times 100\% = 55\%$.
+
+\textbf{(d) Clase modal y mediana:}
+\begin{itemize}
+    \item Clase modal: [1.1 – 1.6) con $f_i = 6$.
+    \item Clase mediana: [1.6 – 2.1) donde $F_2 = 11 \geq 10$.
+\end{itemize}
+
+\textbf{(f) Percentiles por interpolación lineal:}
+\begin{equation}
+    P_p = L_i + \left[ \frac{\frac{p \cdot n}{100} - F_{i-1}}{f_i} \right] \cdot c_i
+\end{equation}
+\begin{itemize}
+    \item $P_{25} (Q1) = 1.1 + [(5-0)/6] \cdot 0.5 = 1.52$ miles S/.
+    \item $P_{50} (\text{Mediana}) = 1.6 + [(10-6)/5] \cdot 0.5 = 2.00$ miles S/.
+    \item $P_{75} (Q3) = 2.1 + [(15-11)/4] \cdot 0.5 = 2.60$ miles S/.
+\end{itemize}
+
+\subsection{Ejercicio 2 – Calificaciones de dos secciones ($n_A = n_B = 30$)}
+\textbf{Resumen de medidas descriptivas:}
+\begin{table}[h!]
+    \centering
+    \caption{Comparación de medidas entre Sección A y B}
+    \begin{tabular}{ccc}
+        \toprule
+        Medida & Sección A & Sección B \\
+        \midrule
+        Mediana (Q2) & 15.5 & 14.5 \\
+        Q1 (P25) & 12.0 & 10.0 \\
+        Q3 (P75) & 18.0 & 17.0 \\
+        IQR (Q3 - Q1) & 6.0 & 7.0 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+\textbf{Conclusión:} La Sección B presenta mayor variabilidad ($IQR_B = 7 > IQR_A = 6$).
+
+\subsection{Ejercicio 3 – Llamadas de soporte técnico ($n=60$, rango [12, 87])}
+\textbf{(a) Reglas de clases:}
+\begin{itemize}
+    \item Sturges: $k = \lceil 1 + \log_2(60) \rceil = 7$ clases. Amplitud $\approx 11$.
+    \item Freedman-Diaconis ($IQR = 22$): $h = 2 \cdot 22 \cdot 60^{-1/3} \approx 11.24 \implies k = 7$ clases.
+\end{itemize}
+\textbf{(c) Comparación:} Las reglas coinciden para $n \approx 30$ y $n \approx 60$. Para $n > 500$, Freedman-Diaconis sugiere más clases que Sturges.
+
+\end{document}
